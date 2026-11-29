@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二次英文期中考</title><style>:root{color-scheme:light;--paper:#f7f8f6;--ink:#172824;--muted:#495e57;--rule:#d9e2dd;--accent:#125b49;--soft:#edf5f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Noto Sans TC",Arial,sans-serif}
+main{width:min(100% - 40px,820px);margin:auto;padding:clamp(28px,6vw,64px) 0 56px}
+header h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.025em;margin:0;line-height:1.2}
+header p{margin:9px 0 0;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:26px 0 18px;border-bottom:1px solid var(--rule)}
+button,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;background:white;border:1px solid #b9cbc1;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--soft)}
+button:focus-visible,select:focus-visible{outline:3px solid #0072b9;outline-offset:2px}
+button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:700}
+button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:700}
+button.primary:hover{background:#0e493a}
+nav button,nav button[aria-pressed=true]{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;padding:9px 4px;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{background:white;border:1px solid var(--rule);border-radius:12px;padding:clamp(17px,4vw,34px);min-width:0}
+.panel h2{margin:0 0 10px;font-size:24px;line-height:1.45}
+.meta,small{color:var(--muted);font-size:14px}
+.meta{margin:0 0 12px}
+.row,.actions,.settings,.card-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row,.actions{margin:12px 0}
+.settings{gap:8px 16px;margin-bottom:22px}
+.settings .row{margin:0;gap:4px}
+.settings button,.test-order button{padding-inline:10px;font-size:14px}
+.card-word{min-height:142px;padding:16px 0;border-top:1px solid var(--rule)}
+.panel .term{font-size:clamp(27px,5vw,42px);line-height:1.2;overflow-wrap:anywhere;margin:0 0 12px}
+.example{font-size:19px;margin:0 0 14px}
+.example-box,.passage,.feedback{background:var(--soft);border-radius:6px;padding:12px 16px;margin:12px 0 16px;overflow-wrap:anywhere}
+.example-box,.feedback{border-left:3px solid var(--accent)}
+.example-label{display:block;font-size:14px;color:var(--accent)}
+.example-box p{margin:4px 0 0}
+.example-box p[lang=en]{font-size:19px}
+.example-zh{color:#274d40}
+.card-footer{justify-content:space-between;border-top:1px solid var(--rule);padding-top:14px}
+.card-footer .actions{margin:0}
+.options{display:grid;gap:8px}
+.options button{text-align:left;width:100%;overflow-wrap:anywhere}
+.passage p{margin:5px 0 10px}
+.passage p:last-child{margin-bottom:5px}
+select{min-height:44px;background:white;border:1px solid #b9cbc1;border-radius:7px;padding:6px 9px}
+li{margin:0 0 10px}
+small{display:block}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:420px){
+ main{width:calc(100% - 24px)}
+ nav{margin-top:18px}
+ nav button{font-size:14px}
+ .card-footer{gap:12px}
+}
+.quiz-heading{display:flex;align-items:center;gap:clamp(8px,3vw,20px);flex-wrap:wrap}
+.quiz-heading h2{margin:0;white-space:nowrap}
+.quiz-heading .test-order{margin:0;gap:6px}
+@media(max-width:420px){.quiz-heading h2{font-size:20px}.quiz-heading button{padding-inline:8px}}
+
+.lesson-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lesson-controls select{max-width:100%}
+.lesson-body{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px}
+.lesson-question{font-size:clamp(20px,4vw,27px);line-height:1.5;margin:8px 0 16px}
+.lesson-panel .lesson-correct{border-color:var(--accent);background:var(--soft);opacity:1}
+.lesson-panel .lesson-incorrect{border-color:#9a4336;background:#fff0ed;opacity:1}
+@media(max-width:580px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button:last-child{grid-column:1/-1}}
+</style></head><body><main><header><h1>第二次英文期中考</h1><p>先背字彙、做自測，再完成 17 題複習。</p></header><nav aria-label="練習階段" id="nav"></nav><section id="view" aria-label="練習內容"></section></main><script>
+const data={"qs": [["The director needed two actors, so she decided to ______ two students in the play.", ["label", "cast", "appoint", "export"]], ["The meeting was meant to end at four, but it ______ on until six.", ["passed", "turned", "dragged", "put"]], ["Even when a balloon burst nearby, the guide dog ______ calm.", ["continued", "raised", "kept up", "remained"]], ["The sign faded after years of being ______ sunlight.", ["exposed to", "covered with", "protected from", "made of"]], ["After three failed attempts, Nina finally ______ repair the radio. It now works perfectly.", ["planned to", "struggled to", "managed to", "refused to"]], ["The coach’s enthusiasm began to ______ the new players. Soon they were just as excited as she was.", ["bring about", "rub off on", "make up for", "keep up with"]], ["Some students enjoy working in groups, ______ others prefer to work alone.", ["however", "unless", "instead of", "while"]], ["We had the broken window ______ before the next storm.", ["replaced", "replace", "to replace", "replacing"]], ["A chatbot may ______ to give balanced advice if it simply agrees with everything you say.", ["confident", "fail", "significant", "weaken"]], ["As more people agreed with her, Mia became more ______ that her opinion was right.", ["confident", "fail", "significant", "weaken"]], ["Always getting the answers from a chatbot could ______ your ability to solve problems on your own.", ["confident", "fail", "significant", "weaken"]], ["The new bike lane had a ______ impact on traffic. It cut travel time by nearly half.", ["confident", "fail", "significant", "weaken"]], ["Leo wanted to read fifty books in one year, but he often got home late. (13) ______ So he started with a smaller goal: reading just two pages a night.", ["Still, finishing them made him feel that he had made progress.", "On busy nights, he found it hard to set aside enough time for such a big goal.", "He decided to give up reading before bed altogether."]], ["Two pages might seem like very little. (14) ______ That small sense of achievement made him want to read again the next evening.", ["Still, finishing them made him feel that he had made progress.", "On busy nights, he found it hard to set aside enough time for such a big goal.", "He decided to give up reading before bed altogether."]], ["What is the main idea of the passage?", ["Old buildings should stay exactly as they were.", "Public libraries work best in former railway stations.", "An old building can be made easier to use while keeping its distinctive features.", "The town’s main goal was to protect the station clock."]], ["What did the town do to improve access?", ["It replaced the stone steps with a ramp.", "It added a ramp next to the steps and widened the doors.", "It moved the station clock to make room for the ramp.", "It moved the library permanently to the community center."]], ["Which statement is supported by the passage?", ["The town stopped lending books during the work.", "Everyone supported the ramp from the beginning.", "Residents liked the station mainly because it was easy to enter.", "Some residents changed their view of the ramp after the library opened."]]], "answers": [["B cast", "cast someone in a play 指選某人擔任劇中角色。"], ["C dragged", "drag on 指拖得比預期久。會議原訂四點結束。"], ["D remained", "remain calm 表示維持冷靜。"], ["A exposed to", "be exposed to sunlight 指暴露在陽光下。"], ["C managed to", "收音機修好了。manage to 強調成功做到。"], ["B rub off on", "熱情感染新球員。rub off on 後面接受到影響的人。"], ["D while", "while 可連接兩個子句，對照兩組學生的喜好。"], ["A replaced", "have + 受詞 + 過去分詞。窗戶是被更換的。"], ["fail", "may 後接原形動詞。fail to give 表示未能提供。"], ["confident", "became more 後接形容詞。confident that 表示確信。"], ["weaken", "weaken your ability 指削弱你的能力。"], ["significant", "車程縮短近一半，支持 a significant impact。"], ["B", "先解釋大目標為何難以維持，再帶到每晚讀兩頁。"], ["A", "them 指兩頁。made progress 接到後面的成就感。"], ["C", "斜坡和加寬的門改善出入，石階和大鐘保留了特色。"], ["B", "beside 表示坡道加在石階旁，石階仍在。"], ["D", "部分居民起初擔心，開館後才肯定坡道的作用。"]], "passage": ["The town’s old railway station had a steep entrance and narrow doorways. When the station became a public library, the town widened the doors and built a ramp beside the original stone steps. It kept the steps and the large station clock, which many residents saw as part of the town’s history.", "Some residents worried that the ramp would spoil the look of the station. After the library opened, however, several of them said the ramp helped more people use the building without changing what made it recognizable. During the work, the library lent books from a room at the community center."], "key": [1, 2, 3, 0, 2, 1, 3, 0, 1, 0, 3, 2, 1, 0, 2, 1, 3]};
+const vocab=[
+['cast someone in a play','選某人擔任劇中角色','They cast Maya as the detective.','他們選了瑪雅飾演偵探。'],
+['drag on','拖得比預期久','The rehearsal dragged on past nine.','排練拖到九點多才結束。'],
+['remain calm','保持冷靜','Try to remain calm when plans change.','計畫有變時，試著保持冷靜。'],
+['be exposed to','暴露於；接觸到','The posters were exposed to rain.','這些海報淋到了雨。'],
+['manage to do something','成功做到某事','We managed to catch the last train.','我們終於趕上了末班車。'],
+['rub off on someone','使某人受到感染或影響','Her confidence rubbed off on her teammates.','她的自信也感染了隊友。'],
+['make steady progress','穩定地進步','He made steady progress after a month of practice.','練習一個月後，他的進步很穩定。'],
+['be made of','由某種材料製成','The frame is made of wood.','這個框架是木製的。'],
+['declared independence','宣布獨立（過去式）','The country declared independence in 1962.','這個國家在 1962 年宣布獨立。'],
+['get carried away','太投入或興奮而失去節制','We got carried away and ordered too much food.','我們一時太興奮，點了太多食物。'],
+['a relaxed fit','寬鬆的剪裁','These jeans have a relaxed fit.','這件牛仔褲的剪裁很寬鬆。'],
+['balanced advice','兼顧不同觀點的建議','I asked my teacher for balanced advice.','我請老師給我兼顧不同觀點的建議。'],
+['weaken your ability','削弱你的能力','Lack of sleep can weaken your ability to concentrate.','睡眠不足會降低你的專注力。'],
+['have a significant impact on','對……有顯著影響','The new bus route had a significant impact on travel times.','這條新公車路線對通勤時間有很大的影響。'],
+['set aside time','留出時間','I set aside time to read every evening.','我每天晚上都會留一點時間閱讀。'],
+['keep its distinctive features','保留其獨特特色','The renovated building kept its distinctive features.','這棟建築翻修後仍保有自己的特色。']
+];
+const stages=['字彙卡','字彙自測','原題練習','課堂複盤','Lesson 4 字彙'];
+const grammar=[7,8,9,10];
+const key='english-midterm-review-v1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+let state={stage:0,card:0,shown:false,dir:false,known:{},tested:{},mistakes:{},q:1,picks:{},randomCards:null,randomTest:true,...saved};
+let testIndex=0,deck=[],quizOptions=[],feedback='',wrongOnly=false,teacher=false;
+const nav=document.querySelector('#nav'),view=document.querySelector('#view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(s,a,c='',pressed=null)=>`<button type="button" data-act="${a}" class="${c}"${pressed===null?'':` aria-pressed="${pressed}"`}>${s}</button>`;
+const indices=vocab.map((_,i)=>i);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const label=(i,x)=>`${'ABCD'[i]}. ${x}`;
+const practiceLabel=(n,i,x)=>n>=9&&n<=12?x:label(i,x);
+function write(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function startTest(only=false){
+ wrongOnly=only;
+ const pool=indices.filter(i=>!only||state.mistakes[i]);
+ deck=state.randomTest?shuffle(pool):pool;
+ testIndex=0;newOptions();
+}
+function newOptions(){const i=deck[testIndex];quizOptions=i===undefined?[]:shuffle([i,...shuffle(indices.filter(j=>j!==i)).slice(0,3)]);feedback=''}
+const lessonWords=[{"term": "assign", "meaning": "指派（工作）", "sentence": "The teacher will ___ each group a different task.", "translation": "老師會指派每組不同的任務。", "answer": "assign", "others": ["reward", "offend"]}, {"term": "complete", "meaning": "完成（動詞）", "sentence": "I need to ___ the last page before I hand in the form.", "translation": "我要在交表前填完最後一頁。", "answer": "complete", "others": ["predict", "assign"]}, {"term": "complete", "meaning": "完整的（形容詞）", "sentence": "The list is ___ now. All 20 names are on it.", "translation": "名單現在完整了，20 個名字都在上面。", "answer": "complete", "others": ["paid", "fluent"]}, {"term": "accomplish", "meaning": "達成；完成", "sentence": "With a clear goal, we can ___ more in less time.", "translation": "有了明確的目標，我們能用更少時間完成更多事。", "answer": "accomplish", "others": ["interview", "behave"]}, {"term": "creation", "meaning": "創作成果；作品", "sentence": "The robot won first prize. It was the team’s latest ___.", "translation": "機器人得了第一名。那是團隊最新的作品。", "answer": "creation", "others": ["creativity", "rehearsal"]}, {"term": "creativity", "meaning": "創造力；創意", "sentence": "The judges praised her ___ because she found three unusual ways to reuse the boxes.", "translation": "評審稱讚她的創意，因為她想出了三種不尋常的紙箱再利用方法。", "answer": "creativity", "others": ["electricity", "wages"]}, {"term": "be exposed to", "meaning": "暴露於；接觸到", "sentence": "These old photographs should never ___ direct sunlight.", "translation": "這些老照片絕不能直接曝曬在陽光下。", "answer": "be exposed to", "others": ["have a lot to do with", "make good use of"]}, {"term": "predict", "meaning": "預測", "sentence": "Meteorologists use weather data to ___ when the storm will arrive.", "translation": "氣象人員用氣象資料預測暴風雨何時抵達。", "answer": "predict", "others": ["reward", "complete"]}, {"term": "fair", "meaning": "園遊會；展覽（名詞）", "sentence": "We bought handmade soap at the school ___.", "translation": "我們在學校園遊會買了手工皂。", "answer": "fair", "others": ["chapter", "column"]}, {"term": "fair", "meaning": "公平的（形容詞）", "sentence": "Everyone gets the same amount of time. That seems ___.", "translation": "每個人可用的時間都一樣，這樣看來很公平。", "answer": "fair", "others": ["fluently", "paid"]}, {"term": "item", "meaning": "項目；一件物品", "sentence": "A spare battery is the first ___ on our checklist.", "translation": "備用電池是檢查清單上的第一項。", "answer": "item", "others": ["spectator", "employer"]}, {"term": "performance", "meaning": "演出；表演", "sentence": "The dancers gave a wonderful ___ on the main stage.", "translation": "舞者在主舞台帶來了一場精彩的演出。", "answer": "performance", "others": ["costume", "section"]}, {"term": "reward", "meaning": "獎勵（動詞）", "sentence": "The club will ___ the winners with free movie tickets.", "translation": "社團會用免費電影票獎勵優勝者。", "answer": "reward", "others": ["assign", "predict"]}, {"term": "behave appropriately", "meaning": "舉止得宜", "sentence": "Please ___ during the talk and wait until the speaker finishes before asking questions.", "translation": "演講時請注意舉止，等講者講完再提問。", "answer": "behave appropriately", "others": ["look forward to", "give a presentation on"]}, {"term": "start", "meaning": "開始（動詞）", "sentence": "What time does the performance ___?", "translation": "表演幾點開始？", "answer": "start", "others": ["employ", "flow"]}, {"term": "interview", "meaning": "採訪；面試（動詞）", "sentence": "A reporter will ___ the actor after the show.", "translation": "表演結束後，記者會採訪這位演員。", "answer": "interview", "others": ["redecorate", "predict"]}, {"term": "interviewer", "meaning": "訪問者；面試官", "sentence": "The ___ asked all the questions, including why I wanted the job.", "translation": "面試官提出了所有問題，包括我為什麼想要這份工作。", "answer": "interviewer", "others": ["interviewee", "audience"]}, {"term": "interviewee", "meaning": "受訪者；面試應徵者", "sentence": "The ___ answered every question the reporter asked.", "translation": "受訪者回答了記者提出的每個問題。", "answer": "interviewee", "others": ["interviewer", "factory"]}, {"term": "teach", "meaning": "教（動詞）", "sentence": "I ___ science at a high school.", "translation": "我在一所高中教自然科學。", "answer": "teach", "others": ["teacher", "chapter"]}, {"term": "teacher", "meaning": "教師", "sentence": "She is a science ___ at our school.", "translation": "她是我們學校的自然科老師。", "answer": "teacher", "others": ["teach", "electricity"]}, {"term": "employ", "meaning": "雇用", "sentence": "The café hopes to ___ two more people this summer.", "translation": "這家咖啡館希望今年夏天再雇兩個人。", "answer": "employ", "others": ["complete", "flow"]}, {"term": "employer", "meaning": "雇主", "sentence": "The museum is my ___. It pays my wages.", "translation": "博物館是我的雇主，負責支付我的薪水。", "answer": "employer", "others": ["employee", "spectator"]}, {"term": "employee", "meaning": "受雇者；員工", "sentence": "As an ___ of the museum, I give tours every weekend.", "translation": "身為博物館的員工，我每個週末都負責導覽。", "answer": "employee", "others": ["employer", "audience"]}, {"term": "guide", "meaning": "導覽員（名詞）", "sentence": "Our ___ showed us around the museum and explained the paintings.", "translation": "導覽員帶我們參觀博物館，並介紹館內的畫作。", "answer": "guide", "others": ["column", "costume"]}, {"term": "power plant", "meaning": "發電廠", "sentence": "This ___ generates electricity for the whole town.", "translation": "這座發電廠為全鎮供電。", "answer": "power plant", "others": ["chapter", "costume"]}, {"term": "electricity", "meaning": "電力", "sentence": "The storm damaged the power lines, leaving the village without ___.", "translation": "暴風雨損壞了電線，導致村莊停電。", "answer": "electricity", "others": ["rehearsal", "creativity"]}, {"term": "factory", "meaning": "工廠", "sentence": "This ___ makes bicycles on three assembly lines.", "translation": "這家工廠用三條組裝線生產自行車。", "answer": "factory", "others": ["chapter", "audience"]}, {"term": "flow", "meaning": "流動（動詞）", "sentence": "Water can ___ through this pipe into the tank.", "translation": "水可以經由這根管子流入水箱。", "answer": "flow", "others": ["perform", "teach"]}, {"term": "section", "meaning": "部分；區域", "sentence": "You can find fresh vegetables in the produce ___ of the supermarket.", "translation": "你可以在超市的生鮮蔬果區找到新鮮蔬菜。", "answer": "section", "others": ["plumber", "spectator"]}, {"term": "education", "meaning": "教育", "sentence": "Every child should have access to a good ___.", "translation": "每個孩子都應該有接受良好教育的機會。", "answer": "education", "others": ["electricity", "costume"]}, {"term": "plumber", "meaning": "水管工", "sentence": "We called a ___ to fix the leaking pipe.", "translation": "我們請水管工來修漏水的管子。", "answer": "plumber", "others": ["chapter", "costume"]}, {"term": "have nothing to do with", "meaning": "與……毫無關聯", "sentence": "The results are based only on test scores. They ___ the students’ names.", "translation": "結果完全以考試分數為依據，跟學生的名字毫無關係。", "answer": "have nothing to do with", "others": ["have little to do with", "have a lot to do with"]}, {"term": "have a lot to do with", "meaning": "與……關係很大", "sentence": "Every rehearsal made a big difference. Those extra practices ___ our strong performance.", "translation": "每次彩排都很有幫助。那些額外練習對我們的好表現影響很大。", "answer": "have a lot to do with", "others": ["have nothing to do with", "have little to do with"]}, {"term": "have little to do with", "meaning": "與……關係不大", "sentence": "The costumes count for just one point out of a hundred. They ___ the final score.", "translation": "戲服只占總分一百分中的一分，跟最後得分的關係不大。", "answer": "have little to do with", "others": ["have a lot to do with", "have nothing to do with"]}, {"term": "rehearsal", "meaning": "排練；彩排", "sentence": "We have one last ___ before opening night.", "translation": "正式演出前，我們還有最後一次彩排。", "answer": "rehearsal", "others": ["employee", "chapter"]}, {"term": "costume", "meaning": "戲服；表演服", "sentence": "She wore a pirate ___ in the school play.", "translation": "她在校園戲劇裡穿著海盜戲服。", "answer": "costume", "others": ["column", "rehearsal"]}, {"term": "final score", "meaning": "最終分數；最後比分", "sentence": "After the last goal, the ___ was 3–2.", "translation": "最後一球進了之後，比分定在三比二。", "answer": "final score", "others": ["social occasion", "audience"]}, {"term": "actor", "meaning": "演員", "sentence": "The ___ played a doctor in the film.", "translation": "這位演員在電影中飾演一名醫生。", "answer": "actor", "others": ["chapter", "final score"]}, {"term": "actress", "meaning": "女演員", "sentence": "She won the Best ___ award for her role in the film.", "translation": "她憑這部電影中的角色獲得最佳女演員獎。", "answer": "actress", "others": ["spectator", "customer"]}, {"term": "audience", "meaning": "全體觀眾", "sentence": "The entire ___ applauded when the curtain came down.", "translation": "布幕落下時，全場觀眾都鼓掌了。", "answer": "audience", "others": ["customer", "costume"]}, {"term": "spectator", "meaning": "（尤指體育比賽的）觀眾", "sentence": "One ___ caught the ball when it flew into the stands.", "translation": "球飛進看台時，一位觀眾接住了它。", "answer": "spectator", "others": ["audience", "column"]}, {"term": "customer", "meaning": "顧客", "sentence": "The ___ asked how much the notebook cost before buying it.", "translation": "這位顧客在買筆記本前詢問了價格。", "answer": "customer", "others": ["rehearsal", "chapter"]}, {"term": "column", "meaning": "欄（表格中直的一排）；專欄；圓柱", "sentence": "Enter the date in the first ___ of the table.", "translation": "請把日期填在表格的第一欄。", "answer": "column", "others": ["costume", "employee"]}, {"term": "prevent … from …", "meaning": "防止……做某事", "sentence": "A lid can ___ water from spilling out of the cup.", "translation": "杯蓋可以防止水從杯子裡灑出來。", "answer": "prevent", "others": ["predict", "reward"]}, {"term": "keep … from …", "meaning": "阻止……做某事", "sentence": "A heavy book can ___ the papers from blowing away.", "translation": "一本厚重的書可以壓住紙張，避免它們被風吹走。", "answer": "keep", "others": ["complete", "employ"]}, {"term": "make good use of", "meaning": "善用", "sentence": "Let’s ___ the ten minutes before class starts.", "translation": "我們好好利用上課前的十分鐘吧。", "answer": "make good use of", "others": ["give a presentation on", "have little to do with"]}, {"term": "look forward to", "meaning": "期待（後接名詞或動名詞）", "sentence": "I ___ seeing you at the fair.", "translation": "我期待在園遊會見到你。", "answer": "look forward to", "others": ["give a presentation on", "redecorate"]}, {"term": "give a presentation on", "meaning": "做一場關於……的簡報", "sentence": "Mia will ___ how the robot works.", "translation": "米雅將簡報說明機器人的運作方式。", "answer": "give a presentation on", "others": ["make good use of", "behave appropriately"]}, {"term": "redecorate", "meaning": "重新裝飾", "sentence": "We plan to ___ the booth with new posters.", "translation": "我們打算用新的海報重新裝飾攤位。", "answer": "redecorate", "others": ["predict", "employ"]}, {"term": "offend", "meaning": "冒犯", "sentence": "Be careful with that joke. It might ___ some guests.", "translation": "那個玩笑要小心，可能會冒犯某些客人。", "answer": "offend", "others": ["flow", "complete"]}, {"term": "chapter", "meaning": "章（書籍）", "sentence": "The last ___ of the book explains how the story ends.", "translation": "這本書的最後一章交代了故事的結局。", "answer": "chapter", "others": ["employer", "plumber"]}, {"term": "fluently", "meaning": "流利地", "sentence": "She speaks Spanish ___ after living in Madrid for years.", "translation": "她在馬德里住了多年，西班牙語說得很流利。", "answer": "fluently", "others": ["rather", "paid"]}, {"term": "social occasions", "meaning": "社交場合", "sentence": "Weddings and birthday parties are examples of ___.", "translation": "婚禮和生日派對都是社交場合。", "answer": "social occasions", "others": ["paid holidays", "final scores"]}, {"term": "by training", "meaning": "藉由訓練", "sentence": "The dog learned to follow hand signals ___ with a handler every day.", "translation": "這隻狗透過每天和訓犬員一起訓練，學會遵循手勢指令。", "answer": "by training", "others": ["fluently", "Rather"]}, {"term": "Rather", "meaning": "而是（用來引出另一種做法）", "sentence": "We didn’t order pizza. ___, we made dinner ourselves.", "translation": "我們沒有訂披薩，而是自己做了晚餐。", "answer": "Rather", "others": ["Fluently", "By training"]}, {"term": "intelligence", "meaning": "智力；才智", "sentence": "The dog showed great ___ when it figured out how to open the gate.", "translation": "那隻狗想出了開門的方法，展現了很高的智力。", "answer": "intelligence", "others": ["electricity", "costume"]}, {"term": "superstar", "meaning": "超級巨星", "sentence": "She became a worldwide ___ after her first album topped the charts.", "translation": "首張專輯登上排行榜冠軍後，她成了國際巨星。", "answer": "superstar", "others": ["costume", "chapter"]}, {"term": "paid holidays", "meaning": "有薪假期", "sentence": "Employees receive their usual wages during their ___.", "translation": "員工在有薪假期期間仍領取平時的薪資。", "answer": "paid holidays", "others": ["social occasions", "final scores"]}];
+const lessonGroups=[['全部字彙',0,58],['園遊會與任務',0,15],['人物、工作與場所',15,31],['關聯與表演',31,43],['常用搭配與延伸',43,58]];
+let lesson={group:0,mode:'cards',round:'all',random:false,position:0,deck:[],flipped:false,choices:[],selected:null,correct:0,missed:[]};
+function startLesson(mode,round='all'){
+ const [,start,end]=lessonGroups[lesson.group];
+ const previous=lesson.deck[lesson.position];
+ const pool=round==='missed'?[...lesson.missed]:Array.from({length:end-start},(_,i)=>start+i);
+ const deck=lesson.random?shuffle(pool):pool;
+ if(lesson.random&&deck.length>1&&deck[0]===previous)deck.push(deck.shift());
+ Object.assign(lesson,{mode,round,deck,position:0,correct:0,missed:[]});
+ prepareLessonItem();
+}
+function prepareLessonItem(){
+ const word=lessonWords[lesson.deck[lesson.position]];
+ lesson.flipped=false;
+ lesson.selected=null;
+ lesson.choices=lesson.mode==='quiz'&&word?shuffle([word.answer,...word.others]):[];
+}
+function renderLesson(){
+ const {mode,group,deck,position,flipped,selected,choices,missed}=lesson;
+ const word=lessonWords[deck[position]];
+ const header=`<h2>Lesson 4 字彙</h2><div class="lesson-controls"><label for="lesson-group">複習範圍</label><select id="lesson-group">${lessonGroups.map(([name,start,end],i)=>`<option value="${i}"${i===group?' selected':''}>${name}（${end-start}）</option>`).join('')}</select></div><div class="lesson-controls" role="group" aria-label="複習方式">${button('字彙卡','lesson-cards','',mode==='cards')}${button('情境自測','lesson-quiz','',mode==='quiz')}${button('隨機選取','lesson-random','',lesson.random)}</div>`;
+ let body;
+ if(!word){
+  body=`<h3 tabindex="-1" id="lesson-focus">本輪完成</h3><p>答對 ${lesson.correct} / ${deck.length} 題</p><div class="actions">${missed.length?button(`重練答錯的題目（${missed.length}）`,'lesson-retry','primary'):''}${button('再做一輪','lesson-restart')}${button('回字彙卡','lesson-back')}</div>`;
+ }else if(mode==='cards'){
+  body=`<p class="meta">第 ${position+1} / ${deck.length} 張</p><div class="card-word"><h3 class="term" tabindex="-1" id="lesson-focus" lang="en">${esc(word.term)}</h3>${flipped?`<p class="example">${esc(word.meaning)}</p><div class="example-box" role="status"><strong class="example-label">例句</strong><p lang="en"><strong>${esc(word.sentence.replace('___',word.answer))}</strong></p><p class="example-zh"><strong>${esc(word.translation)}</strong></p></div>`:button('翻卡看答案','lesson-flip','primary')}</div><div class="actions">${position>0?button('上一張','lesson-prev'):''}${position+1<deck.length?button('下一張','lesson-next'):''}${button('開始情境自測','lesson-start','primary')}</div>`;
+ }else{
+  body=`<p class="meta">${lesson.round==='missed'?'重練答錯 · ':''}第 ${position+1} / ${deck.length} 題</p><h3 class="lesson-question" tabindex="-1" id="lesson-focus" lang="en">${esc(word.sentence.replace('___','______'))}</h3><div class="options">${choices.map((choice,i)=>selected===null?button(esc(choice),'lesson-pick-'+i):`<button type="button" disabled class="${choice===word.answer?'lesson-correct':choice===selected?'lesson-incorrect':''}">${esc(choice)}${choice===word.answer?' ✓':choice===selected?' ✗':''}</button>`).join('')}</div>${selected===null?'':`<div class="feedback" role="status"><strong>${selected===word.answer?'答對了':'正確答案是 '+esc(word.answer)}</strong><br>${esc(word.translation)}</div>${button(position+1===deck.length?'看結果':'下一題','lesson-next','primary')}`}`;
+ }
+ view.innerHTML=`<article class="panel lesson-panel">${header}<div class="lesson-body">${body}</div></article>`;
+}
+function handleLesson(action){
+ if(action.startsWith('lesson-pick-')){
+  if(lesson.selected!==null)return;
+  const id=lesson.deck[lesson.position];
+  const word=lessonWords[id];
+  lesson.selected=lesson.choices[Number(action.slice('lesson-pick-'.length))];
+  if(lesson.selected===word.answer)lesson.correct++;
+  else lesson.missed.push(id);
+ }else if(action==='lesson-flip')lesson.flipped=true;
+ else if(action==='lesson-next'||action==='lesson-prev'){
+  lesson.position+=action==='lesson-next'?1:-1;
+  prepareLessonItem();
+ }else if(action==='lesson-random'){
+  lesson.random=!lesson.random;
+  startLesson(lesson.mode);
+ }else if(action==='lesson-retry')startLesson('quiz','missed');
+ else if(action==='lesson-cards'||action==='lesson-back')startLesson('cards');
+ else if(action==='lesson-quiz'||action==='lesson-start'||action==='lesson-restart')startLesson('quiz');
+ render();
+ const focus=action.startsWith('lesson-pick-')?'[data-act="lesson-next"]':action==='lesson-random'?'[data-act="lesson-random"]':'#lesson-focus';
+ document.querySelector(focus)?.focus({preventScroll:true});
+}
+
+function render(){
+ nav.innerHTML=stages.map((s,i)=>button(s,'stage-'+i,'',state.stage===i)).join('');
+ if(state.stage===4){
+  if(!lesson.deck.length)startLesson('cards');
+  renderLesson();return;
+ }
+ const n=state.q, [stem,opts]=data.qs[n-1];
+ if(state.stage===0){
+  const i=state.card,[en,zh,example,exampleZh]=vocab[i];
+  const position=(state.randomCards||indices).indexOf(i)+1;
+  view.innerHTML=`<article class="panel"><p class="meta">第 ${position} / ${vocab.length} 張 · 已標記記熟 ${Object.values(state.known).filter(Boolean).length} 張</p><div class="settings"><div class="row" role="group" aria-label="翻卡方向">${button('英 → 中','en-zh','',!state.dir)}${button('中 → 英','zh-en','',state.dir)}</div><div class="row" role="group" aria-label="字彙卡順序">${button('依序複習','card-order','',!state.randomCards)}${button('隨機選取','card-random','',!!state.randomCards)}</div></div><div class="card-word"><h2 class="term">${state.dir?zh:en}</h2>${state.shown?`<p class="example">${state.dir?en:zh}</p><div class="example-box"><strong class="example-label">例句</strong><p lang="en"><strong>${esc(example)}</strong></p><p class="example-zh"><strong>${esc(exampleZh)}</strong></p></div>`:button('翻卡看答案','flip','primary')}</div><div class="card-footer"><div class="actions">${button(state.known[i]?'✓ 已記熟':'標記記熟','known','',!!state.known[i])}${button('上一張','prev-card')}${button('下一張','next-card')}${button('開始自測','stage-1','primary')}</div></div></article>`;
+ }else if(state.stage===1){
+  const i=deck[testIndex];
+  const count=Object.values(state.mistakes).filter(Boolean).length;
+  view.innerHTML=`<article class="panel"><div class="quiz-heading"><h2>字彙自測</h2><div class="row test-order" role="group" aria-label="自測出題順序">${button('依序出題','test-order','',!state.randomTest)}${button('隨機選取','test-random','',state.randomTest)}</div></div><div class="actions">${button('重測全部','test-all')}${count?button(`重測待加強（${count}）`,'test-wrong'):''}</div>${i===undefined?`<p>已完成這輪自測。答錯的字可以再練一次。</p>${button('開始原題練習','stage-2','primary')}`:`<p class="meta">${wrongOnly?'待加強':'全部字彙'} · 第 ${testIndex+1} / ${deck.length} 題</p><h3 class="term">${vocab[i][1]}</h3><div class="options">${quizOptions.map(j=>button(esc(vocab[j][0]),'v-'+j)).join('')}</div>${feedback?`<p class="feedback" role="status">${feedback}</p>${button('下一題','test-next','primary')}`:''}`}</article>`;
+ }else if(state.stage===2){
+  const picked=state.picks[n],isGrammar=grammar.includes(n);
+  const used=new Set(Object.entries(state.picks).filter(([j])=>Number(j)!==n&&(n>=9&&n<=12?Number(j)>=9&&Number(j)<=12:n>=13&&n<=14?Number(j)>=13&&Number(j)<=14:false)).map(([,v])=>v));
+  const context=n>=15?data.passage:n>=13?[data.qs[12][0],data.qs[13][0]]:[];
+  view.innerHTML=`<article class="panel"><div class="row"><label for="jump">跳到題號</label><select id="jump" style="width:auto">${data.qs.map((_,i)=>`<option ${i+1===n?'selected':''} value="${i+1}">第 ${i+1} 題</option>`).join('')}</select></div><p class="meta">已作答 ${Object.keys(state.picks).length} / 17${isGrammar?' · 課堂文法題':''}</p>${context.length?`<div class="passage">${context.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}${n>=9&&n<=12?'<p class="meta">第 9–12 題共用字庫，每個字限用一次。</p>':n>=13&&n<=14?'<p class="meta">第 13–14 題共用選項，每項限用一次。</p>':''}<h2 style="font-size:22px">${n>=13&&n<=14?`選出第 ${n} 格的句子`:`${n}. ${esc(stem)}`}</h2><div class="options">${opts.map((x,i)=>used.has(i)?`<button type="button" disabled>${esc(practiceLabel(n,i,x))}（已用於同組）</button>`:button(esc(practiceLabel(n,i,x)),'q-'+i,'',picked===i)).join('')}</div>${picked!==undefined?`<p class="feedback" role="status">${isGrammar?'已記錄。上課時說說你是怎麼判斷的。':n>=11&&n<=14?'已記錄。完成這組後到「課堂複盤」核對。':`${picked===data.key[n-1]?'答對了。':'這題再想一下。'} ${picked===data.key[n-1]?esc(data.answers[n-1][1]):''}`}</p>`:''}<div class="actions">${button('上一題','prev-q')}${button(n===17?'看複盤紀錄':'下一題',n===17?'stage-3':'next-q','primary')}${picked!==undefined?button('清除本題答案','clear-q'):''}</div></article>`;
+ }else{
+  const prompts={7:'兩個子句是什麼關係？這個連接詞需要什麼標點？',8:'窗戶和更換是什麼關係？試著說出 have 的句型。',9:'may 後面要用哪種動詞形式？空格後面又接什麼？',10:'became more 後面需要哪種詞性？that 子句說明什麼？'};
+  view.innerHTML=`<article class="panel"><h2>課堂複盤</h2><p>用學生的裝置開啟這一頁，先請學生解釋選項，再展開教師答案。</p><p>已作答 ${Object.keys(state.picks).length} / 17 · 字彙待加強 ${Object.values(state.mistakes).filter(Boolean).length} 組</p><ol start="7">${grammar.map(n=>`<li value="${n}">${prompts[n]}<small>${state.picks[n]===undefined?'尚未作答':'學生選擇 '+esc(practiceLabel(n,state.picks[n],data.qs[n-1][1][state.picks[n]]))}</small></li>`).join('')}</ol>${button(teacher?'收起教師答案':'顯示教師答案','teacher','',teacher)}${teacher?`<ol>${data.answers.map(([a,r],i)=>`<li><strong>${esc(a)}</strong>　${esc(r)}<small>${state.picks[i+1]===undefined?'尚未作答':state.picks[i+1]===data.key[i]?'學生答對':'學生選擇 '+esc(practiceLabel(i+1,state.picks[i+1],data.qs[i][1][state.picks[i+1]]))}</small></li>`).join('')}</ol>`:''}</article>`;
+ }
+}
+document.addEventListener('click',e=>{
+ const control=e.target.closest('button[data-act]');if(!control)return;
+ const action=control.dataset.act;
+ if(action.startsWith('lesson-')){handleLesson(action);return;}
+ if(action.startsWith('stage-')){state.stage=Number(action.slice(6));if(state.stage===1&&!deck.length)startTest();if(state.stage!==3)teacher=false}
+ else if(action==='en-zh'||action==='zh-en'){state.dir=action==='zh-en';state.shown=false}
+ else if(action==='flip')state.shown=true;
+ else if(action==='known')state.known[state.card]=!state.known[state.card];
+ else if(action==='card-order'){state.randomCards=null;state.shown=false}
+ else if(action==='card-random'){
+  const previous=state.card;
+  state.randomCards=shuffle(indices);
+  if(state.randomCards[0]===previous)state.randomCards.push(state.randomCards.shift());
+  state.card=state.randomCards[0];state.shown=false;
+ }
+ else if(action==='prev-card'||action==='next-card'){
+  const order=state.randomCards||indices, position=order.indexOf(state.card);
+  state.card=order[(position+(action==='next-card'?1:order.length-1))%order.length];
+  state.shown=false;
+ }
+ else if(action==='test-order'||action==='test-random'){state.randomTest=action==='test-random';startTest(wrongOnly)}
+
+ else if(action==='test-all'||action==='test-wrong')startTest(action==='test-wrong');
+ else if(action==='test-next'){testIndex++;newOptions()}
+ else if(action.startsWith('v-')&&!feedback){const i=deck[testIndex],correct=Number(action.slice(2))===i;state.tested[i]=true;state.mistakes[i]=!correct;feedback=`${correct?'答對了':'這組再複習一次'}。<strong>${esc(vocab[i][0])}</strong> · ${esc(vocab[i][1])}`}
+ else if(action.startsWith('q-'))state.picks[state.q]=Number(action.slice(2));
+ else if(action==='clear-q')delete state.picks[state.q];
+ else if(action==='prev-q')state.q=Math.max(1,state.q-1);
+ else if(action==='next-q')state.q=Math.min(17,state.q+1);
+ else if(action==='teacher')teacher=!teacher;
+ write();render();
+ const nextAction=action==='flip'?'next-card':action.startsWith('v-')?'test-next':action==='test-next'?'v-'+quizOptions[0]:action==='clear-q'?'q-0':action;
+ document.querySelector(`[data-act="${nextAction}"]`)?.focus({preventScroll:true});
+});
+view.addEventListener('change',e=>{if(e.target.id==='lesson-group'){lesson.group=Number(e.target.value);startLesson(lesson.mode);render();document.querySelector('#lesson-group')?.focus();return;}if(e.target.id==='jump'){state.q=Number(e.target.value);write();render();document.querySelector('#jump').focus()}});
+if(state.stage===1)startTest();
+render();
+</script></body></html>
